@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AstroSaw</title>
-<meta name="claude:search" content="Project website for AstroSaw, a pneumatic reciprocating saw designed for use on Mars for the NASA HUNCH Design and Prototype challenge. Visitors spin and explode an animated 3D model of the tool, read how compressed air drives a turbine and gear train to move the blade, browse the CAD drawing sheets, and meet the team. Dark Mars-dusk styling with a blueprint drawings section.">
+<meta name="claude:search" content="Project website for AstroSaw, a pneumatic reciprocating saw designed for use on Mars for the NASA HUNCH Design and Prototype challenge. Visitors spin and explode an animated 3D model of the tool, read how compressed air drives a turbine and gear train to move the blade, browse CAD drawing sheets, follow a photo timeline of the prototypes, and meet the team. Dark Mars-dusk styling with a blueprint drawings section.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
 <style>
@@ -97,6 +97,7 @@ dialog{border:0;padding:0;background:#fff;max-width:96vw;max-height:94vh;border-
 dialog::backdrop{background:rgba(0,0,0,.8)}
 dialog .scroll{max-height:calc(94vh - 56px);overflow:auto}
 dialog img{max-width:none;width:2200px}
+dialog img[src^="photos"]{width:auto;max-width:92vw;max-height:calc(94vh - 56px)}
 dialog .bar{display:flex;justify-content:space-between;align-items:center;padding:6px 6px 6px 14px;background:#0e2a4b;color:#fff;gap:10px}
 .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:16px;margin-top:16px}
 .member{background:var(--bg2);border:1px dashed var(--line);border-radius:12px;padding:18px;display:flex;gap:14px;align-items:center}
@@ -106,6 +107,16 @@ dialog .bar{display:flex;justify-content:space-between;align-items:center;paddin
 .facts div{background:var(--bg2);border-radius:10px;padding:14px}
 .facts span{display:block;font-size:13px;color:var(--mute)}
 .facts b{display:block;min-height:24px;border-bottom:1px solid var(--line)}
+.tl{list-style:none;padding:0;margin:24px 0 0 8px;border-left:3px solid var(--rust)}
+.tl li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,3vw,40px);align-items:start;padding:0 0 36px 28px;position:relative}
+.tl li::before{content:"";position:absolute;left:-10px;top:4px;width:17px;height:17px;border-radius:50%;background:var(--rust);border:3px solid var(--bg)}
+.tl small{display:block;color:var(--sand);font-weight:600;font-size:14px}
+.tl-img{all:unset;cursor:zoom-in;border-radius:12px;overflow:hidden;display:block;border:1px solid var(--line)}
+.tl-img img{width:100%;height:clamp(220px,30vw,340px);object-fit:cover}
+.tl-img:focus-visible{outline:3px solid var(--sand)}
+.tl-next{color:var(--mute)}
+.tl li.tl-next::before{background:var(--bg);border-color:var(--rust)}
+@media(max-width:700px){.tl li{grid-template-columns:minmax(0,1fr)}}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.tbls{grid-template-columns:minmax(0,1fr)}}
@@ -120,6 +131,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <nav aria-label="Sections">
     <a href="#project" data-v="project">Project</a>
     <a href="#drawings" data-v="drawings">Drawings</a>
+    <a href="#timeline" data-v="timeline">Timeline</a>
     <a href="#about" data-v="about">About us</a>
   </nav>
 </div></header>
@@ -166,15 +178,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </div>
       <div class="step">
         <svg viewBox="0 0 200 120" aria-hidden="true"><g transform="translate(100 60)"><circle r="44" fill="none" stroke="#e9c9a6" stroke-width="3"/><g fill="#f4e8de"><path d="M0-8 L10-40 L18-36 Z"/><path d="M0-8 L10-40 L18-36 Z" transform="rotate(45)"/><path d="M0-8 L10-40 L18-36 Z" transform="rotate(90)"/><path d="M0-8 L10-40 L18-36 Z" transform="rotate(135)"/><path d="M0-8 L10-40 L18-36 Z" transform="rotate(180)"/><path d="M0-8 L10-40 L18-36 Z" transform="rotate(225)"/><path d="M0-8 L10-40 L18-36 Z" transform="rotate(270)"/><path d="M0-8 L10-40 L18-36 Z" transform="rotate(315)"/></g><circle r="9" fill="#e9c9a6"/></g><path d="M8 20h40" stroke="#f4e8de" stroke-width="4" stroke-dasharray="6 6"/></svg>
-        <h3>Turbine</h3><p>The trigger lets air through. It blows across the turbine blades and spins the rotor fast.</p>
+        <h3>Turbine</h3><p>The trigger lets air through. It hits the buckets on the yellow turbine wheel and spins it fast.</p>
       </div>
       <div class="step">
         <svg viewBox="0 0 200 120" aria-hidden="true"><circle cx="70" cy="62" r="38" fill="#e9c9a6"/><circle cx="70" cy="62" r="8" fill="#8f3417"/><circle cx="128" cy="40" r="17" fill="#f4e8de"/><circle cx="128" cy="40" r="5" fill="#8f3417"/><circle cx="150" cy="88" r="24" fill="#e9c9a6" opacity=".75"/><circle cx="150" cy="88" r="6" fill="#8f3417"/></svg>
-        <h3>Gear train</h3><p>Small gears drive bigger gears. That trades the turbine's speed for the force needed to cut.</p>
+        <h3>Gear train</h3><p>Two stages of small gears drive big gears. That trades the turbine's speed for the force needed to cut.</p>
       </div>
       <div class="step">
         <svg viewBox="0 0 200 120" aria-hidden="true"><circle cx="40" cy="60" r="26" fill="none" stroke="#e9c9a6" stroke-width="4"/><circle cx="58" cy="60" r="6" fill="#f4e8de"/><rect x="54" y="48" width="44" height="24" rx="3" fill="#e9c9a6"/><path d="M98 54h88v14H98z" fill="#f4e8de"/><path d="M100 68l4 6 4-6 4 6 4-6 4 6 4-6 4 6 4-6 4 6 4-6 4 6 4-6 4 6 4-6 4 6 4-6 4 6 4-6 4 6 4-6" fill="none" stroke="#f4e8de" stroke-width="2"/><path d="M110 30h-24m48 0h24" stroke="#e9c9a6" stroke-width="3"/><path d="M86 24l-8 6 8 6M158 24l8 6-8 6" fill="none" stroke="#e9c9a6" stroke-width="3"/></svg>
-        <h3>Blade</h3><p>A crank on the last gear turns rotation into a push and pull, driving the blade in and out.</p>
+        <h3>Blade</h3><p>A pin on the last gear pulls a connecting rod, which slides the blade in and out like a piston.</p>
       </div>
     </div>
   </div></div>
@@ -197,6 +209,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <li><b>Clamshell casing</b>Two casing halves close around the turbine and gears, so the drive can be opened for assembly and service.</li>
         <li><b>Long handle, wide head</b>The narrow handle carries the air line and trigger. The head widens to 110 mm to hold the gear train.</li>
         <li><b>Side trigger</b>A button on the side of the handle controls the air flow.</li>
+        <li><b>Bearings on the gear shafts</b>Ball bearings on the busy shafts keep the 3D-printed gears turning smoothly.</li>
       </ul>
     </div>
   </div></div>
@@ -204,11 +217,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="band" style="padding-top:0"><div class="wrap">
     <h2>Where we are</h2>
     <div class="time">
-      <div><small>Done</small>Casing Half #1 drawing, rev A (Dec 7, 2026)</div>
-      <div><small>Done</small>Exploded assembly drawing</div>
-      <div class="next"><small>Next</small>Build a prototype</div>
+      <div><small>Done</small>Casing sketched in CAD</div>
+      <div><small>Done</small>First printed prototype with the full gear train and blade</div>
+      <div><small>Done</small>Turbine, housing and lid printed</div>
+      <div><small>Done</small>Second casing print with bearings, and Casing Half #1 drawing (Dec 7, 2026)</div>
       <div class="next"><small>Next</small>Test on 100 psi air</div>
     </div>
+    <p class="src"><a href="#timeline">See every step on the timeline</a></p>
   </div></div>
 </section>
 
@@ -263,7 +278,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div></div>
 </section>
 
+<!-- TIMELINE -->
+<section class="view" id="v-timeline" hidden>
+  <div class="band"><div class="wrap">
+    <h2>Timeline</h2>
+    <p>How AstroSaw went from a sketch to printed parts.</p>
+    <ol class="tl">
+      <li><div class="tl-txt"><small>Step 1</small><h3>Sketching the casing</h3><p>We drew the casing outline in CAD: a 400 mm body with a 150 mm handle, a 110 mm wide head and 5 mm walls.</p></div><button class="tl-img" data-img="photos/casing-sketch.jpg" data-t="Casing sketch in CAD"><img src="photos/casing-sketch.jpg" alt="CAD sketch of the casing outline with dimensions in millimeters" loading="lazy"></button></li>
+      <li><div class="tl-txt"><small>Step 2</small><h3>First printed prototype</h3><p>Our first print put the whole drive in the casing: the gear train, the crank gear, the connecting rod and a toothed blade.</p></div><button class="tl-img" data-img="photos/first-prototype.jpg" data-t="First printed prototype"><img src="photos/first-prototype.jpg" alt="Black 3D-printed casing with green gears, crank and toothed blade" loading="lazy"></button></li>
+      <li><div class="tl-txt"><small>Step 3</small><h3>Turbine and housing</h3><p>We printed the turbine wheel, its housing and the lid with the air ports.</p></div><button class="tl-img" data-img="photos/turbine.jpg" data-t="Turbine and housing"><img src="photos/turbine.jpg" alt="Yellow turbine wheel inside a white housing, next to a yellow lid with air holes" loading="lazy"></button></li>
+      <li><div class="tl-txt"><small>Step 4</small><h3>Second casing with bearings</h3><p>The next casing print added ball bearings on the gear shafts. Then we made the Casing Half #1 drawing (rev A, Dec 7, 2026) and the exploded assembly drawing.</p></div><button class="tl-img" data-img="photos/casing-gears.jpg" data-t="Second casing with bearings"><img src="photos/casing-gears.jpg" alt="White 3D-printed casing half with white gears on blue shafts and ball bearings" loading="lazy"></button></li>
+      <li class="tl-next"><div class="tl-txt"><small>Next</small><h3>Testing on air</h3><p>Run AstroSaw on 100 psi from the air tank and see how well it cuts.</p></div></li>
+    </ol>
+  </div></div>
+</section>
+
 <!-- ABOUT -->
+
 <section class="view" id="v-about" hidden>
   <div class="band"><div class="wrap">
     <h2>About us</h2>
@@ -299,7 +330,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 {
 /* ---------- tabs ---------- */
 const viewer=document.getElementById('viewer');
-const views=['project','drawings','about'];
+const views=['project','drawings','timeline','about'];
 function show(){
   let v=location.hash.slice(1);if(!views.includes(v))v='project';
   views.forEach(n=>{document.getElementById('v-'+n).hidden=n!==v});
@@ -316,7 +347,7 @@ document.getElementById('team').innerHTML=[1,2,3,4].map(()=>`<div class="member"
 
 /* ---------- drawing lightbox ---------- */
 const dlg=document.getElementById('dlg');
-document.querySelectorAll('.sheet button').forEach(b=>b.addEventListener('click',()=>{
+document.querySelectorAll('.sheet button,.tl-img').forEach(b=>b.addEventListener('click',()=>{
   document.getElementById('dlg-img').src=b.dataset.img;document.getElementById('dlg-img').alt=b.dataset.t;
   document.getElementById('dlg-t').textContent=b.dataset.t;
   try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}
@@ -335,9 +366,9 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
 viewer.prepend(renderer.domElement);
 const scene=new T.Scene();
 const cam=new T.PerspectiveCamera(34,1,1,5000);
-cam.position.set(300,250,380);
+cam.position.set(330,300,430);
 const ctl=new T.OrbitControls(cam,renderer.domElement);
-ctl.target.set(40,30,0);ctl.enableDamping=true;ctl.autoRotate=!reduce;ctl.autoRotateSpeed=.8;
+ctl.target.set(40,55,0);ctl.enableDamping=true;ctl.autoRotate=!reduce;ctl.autoRotateSpeed=.8;
 ctl.minDistance=200;ctl.maxDistance=1100;ctl.maxPolarAngle=Math.PI*.49;
 
 scene.add(new T.HemisphereLight(0xffe2c8,0x5a2a18,.75));
@@ -346,10 +377,10 @@ sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-400,rig
 scene.add(sun);
 
 /* Martian ground: rust disc fading out, faint grid */
-const gc=document.createElement('canvas');gc.width=gc.height=256;const g2=gc.getContext('2d');
-const rg=g2.createRadialGradient(128,128,10,128,128,128);rg.addColorStop(0,'rgba(170,80,45,1)');rg.addColorStop(.7,'rgba(130,58,30,.8)');rg.addColorStop(1,'rgba(110,45,25,0)');
-g2.fillStyle=rg;g2.fillRect(0,0,256,256);
-let sd=7;for(let i=0;i<500;i++){sd=sd*16807%2147483647;const x=sd%256;sd=sd*16807%2147483647;const y=sd%256;g2.fillStyle='rgba(60,25,12,.25)';g2.beginPath();g2.arc(x,y,1+sd%3,0,7);g2.fill()}
+const gc=document.createElement('canvas');gc.width=gc.height=256;const gx=gc.getContext('2d');
+const rg=gx.createRadialGradient(128,128,10,128,128,128);rg.addColorStop(0,'rgba(170,80,45,1)');rg.addColorStop(.7,'rgba(130,58,30,.8)');rg.addColorStop(1,'rgba(110,45,25,0)');
+gx.fillStyle=rg;gx.fillRect(0,0,256,256);
+let sd=7;for(let i=0;i<500;i++){sd=sd*16807%2147483647;const x=sd%256;sd=sd*16807%2147483647;const y=sd%256;gx.fillStyle="rgba(60,25,12,.25)";gx.beginPath();gx.arc(x,y,1+sd%3,0,7);gx.fill()}
 const ground=new T.Mesh(new T.CircleGeometry(900,64),new T.MeshStandardMaterial({map:new T.CanvasTexture(gc),transparent:true,roughness:1}));
 ground.rotation.x=-Math.PI/2;ground.position.y=-2;ground.receiveShadow=true;scene.add(ground);
 const grid=new T.GridHelper(1000,40,0xf4c9a0,0xf4c9a0);grid.material.transparent=true;grid.material.opacity=.13;grid.position.y=-1.5;scene.add(grid);
@@ -377,60 +408,81 @@ function half(){const g=new T.Group(),m=casingMat();
 const lower=part('Lower casing half','#e6ded3',half());scene.add(lower);
 const upper=part('Upper casing half','#e6ded3',half());upper.scale.y=-1;upper.position.y=52;scene.add(upper);
 
-/* gear */
-const brass=new T.MeshStandardMaterial({color:0xc9a24a,metalness:.65,roughness:.35});
+/* gears, shafts, bearings: white printed gears on blue shafts, as in the prototype photos */
+const gearMat=new T.MeshStandardMaterial({color:0xf4f1ea,roughness:.55});
 const steel=new T.MeshStandardMaterial({color:0xa9b3bb,metalness:.75,roughness:.3});
+const blueMat=new T.MeshStandardMaterial({color:0x2f5fd0,roughness:.45});
+const yellow=new T.MeshStandardMaterial({color:0xf2c200,roughness:.5});
+const edgeMat=new T.LineBasicMaterial({color:0x6b4a3a,transparent:true,opacity:.6});
+function withEdges(mesh){mesh.add(new T.LineSegments(new T.EdgesGeometry(mesh.geometry,30),edgeMat));return mesh}
 function gear(r,n,th,mat){const s=new T.Shape(),ro=r+1.3,ri=r-1.5;
   for(let i=0;i<n;i++){const a=i/n*Math.PI*2,st=Math.PI*2/n;
     [[ri,a],[ro,a+st*.28],[ro,a+st*.5],[ri,a+st*.78]].forEach(([rr,aa],k)=>{const x=Math.cos(aa)*rr,y=Math.sin(aa)*rr;(i||k)?s.lineTo(x,y):s.moveTo(x,y)})}
-  const h=new T.Path();h.absarc(0,0,Math.max(2,r*.22),0,Math.PI*2,true);s.holes.push(h);
+  const h=new T.Path();h.absarc(0,0,2.6,0,Math.PI*2,true);s.holes.push(h);
   const geo=new T.ExtrudeGeometry(s,{depth:th,bevelEnabled:false,curveSegments:6});geo.rotateX(-Math.PI/2);
-  const m=new T.Mesh(geo,mat);m.castShadow=true;return m}
-function shaft(len,r){const m=new T.Mesh(new T.CylinderGeometry(r,r,len,16),steel);m.position.y=len/2;return m}
+  const m=new T.Mesh(geo,mat||gearMat);m.castShadow=true;m.receiveShadow=true;return withEdges(m)}
+function shaft(y0,y1,r){const m=new T.Mesh(new T.CylinderGeometry(r||2.5,r||2.5,y1-y0,16),blueMat);m.position.y=(y0+y1)/2;return m}
+function bearing(y){const g=new T.Group();const o=new T.Mesh(new T.CylinderGeometry(7,7,4,24,1,true),steel);const t=new T.Mesh(new T.RingGeometry(3,7,24),steel);t.rotation.x=-Math.PI/2;t.position.y=2;g.add(o,t);g.position.y=y;return g}
 
-/* turbine + pinion on one shaft */
-const TB=[165,70],G1=[203.6,59.6],G2=[239.3,72.6];
-const turb=new T.Group();turb.position.copy(W(TB[0],TB[1],0));
-const rotor=new T.Group();rotor.position.y=24;
-rotor.add(new T.Mesh(new T.CylinderGeometry(7,7,10,20),steel));
-for(let i=0;i<14;i++){const bl=new T.Mesh(new T.BoxGeometry(11,9,1.6),steel);const a=i/14*Math.PI*2;bl.position.set(Math.cos(a)*12,0,Math.sin(a)*12);bl.rotation.y=-a+.5;rotor.add(bl)}
-const shroud=new T.Mesh(new T.TorusGeometry(18,1.2,8,40),steel);shroud.rotation.x=Math.PI/2;rotor.add(shroud);
-rotor.children.forEach(c=>c.castShadow=true);
-const spin1=new T.Group();spin1.add(rotor);const pin1=gear(8,10,6,brass);pin1.position.y=10;spin1.add(pin1);spin1.add(shaft(34,2));
-turb.add(spin1);scene.add(part('Air turbine','#a9b3bb',turb));
+/* layout in drawing coordinates (mm), following the photos: small drive gear at the handle,
+   big gear with a compound pinion, second big gear, small crank gear near the front */
+const P1=[148,82],P2=[184.3,65.1],P3=[222.9,75.5],P4=[261.8,72.1];
+const g1=new T.Group();g1.position.copy(W(...P1,0));const s1=new T.Group();g1.add(s1);
+s1.add(gear(12,16,6),shaft(3,44));s1.children[0].position.y=6;
+const g2=new T.Group();g2.position.copy(W(...P2,0));const s2=new T.Group();g2.add(s2);
+const g2a=gear(28,36,6);g2a.position.y=6;const g2b=gear(12,16,6);g2b.position.y=13;s2.add(g2a,g2b,shaft(3,24),bearing(21));
+const g3=new T.Group();g3.position.copy(W(...P3,0));const s3=new T.Group();g3.add(s3);
+const g3a=gear(28,36,6);g3a.position.y=13;s3.add(g3a,shaft(3,24),bearing(21));
+scene.add(part('Gear train','#f4f1ea',(()=>{const g=new T.Group();g.add(g1,g2,g3);return g})()));
 
-const gA=new T.Group();gA.position.copy(W(G1[0],G1[1],0));
-const spin2=new T.Group();const big=gear(32,40,6,brass);big.position.y=10;const sm=gear(10,12,6,brass);sm.position.y=18;
-spin2.add(big,sm,shaft(28,2.5));gA.add(spin2);scene.add(part('Reduction gears','#c9a24a',gA));
+/* turbine: yellow bucket wheel on the drive gear's shaft, in its own housing with a lid */
+const turb=new T.Group();turb.position.copy(W(...P1,0));const sT=new T.Group();turb.add(sT);
+{const s=new T.Shape(),n=20,ro=23,ri=17;
+ for(let i=0;i<n;i++){const a=i/n*Math.PI*2,st=Math.PI*2/n;
+   [[ro,a],[ro,a+st*.45],[ri,a+st*.6],[ro,a+st*.95]].forEach(([rr,aa],k)=>{const x=Math.cos(aa)*rr,y=Math.sin(aa)*rr;(i||k)?s.lineTo(x,y):s.moveTo(x,y)})}
+ const h=new T.Path();h.absarc(0,0,12,0,Math.PI*2,true);s.holes.push(h);
+ const geo=new T.ExtrudeGeometry(s,{depth:9,bevelEnabled:false});geo.rotateX(-Math.PI/2);
+ const ring=withEdges(new T.Mesh(geo,yellow));ring.position.y=29;ring.castShadow=true;
+ const hub=new T.Mesh(new T.CylinderGeometry(12,12,3,32),yellow);hub.position.y=31;
+ const boss=new T.Mesh(new T.CylinderGeometry(5,5,10,20),yellow);boss.position.y=35;
+ sT.add(ring,hub,boss)}
+scene.add(part('Air turbine','#f2c200',turb));
+const HP=[[112,66],[122,66],[205,21],[205,107],[112,107]];
+const housingShape=shp(HP);{const h=new T.Path();h.absarc(P1[0],P1[1],25.5,0,Math.PI*2,true);housingShape.holes.push(h)}
+const housingG=flat(new T.ExtrudeGeometry(housingShape,{depth:16,bevelEnabled:false}));
+const housing=new T.Group();const hm=withEdges(new T.Mesh(housingG,new T.MeshStandardMaterial({color:0xf0ede6,roughness:.6})));hm.castShadow=true;hm.position.y=26;housing.add(hm);
+scene.add(part('Turbine housing','#f0ede6',housing));
+const lidShape=shp(HP);[[P1[0],P1[1],4],[198,52,2.6],[198,64,2.6],[198,76,2.6],[198,88,2.6]].forEach(([x,y,r])=>{const h=new T.Path();h.absarc(x,y,r,0,Math.PI*2,true);lidShape.holes.push(h)});
+const lidG=flat(new T.ExtrudeGeometry(lidShape,{depth:3,bevelEnabled:false}));
+const lid=new T.Group();const lm=withEdges(new T.Mesh(lidG,yellow));lm.castShadow=true;lm.position.y=42;lid.add(lm);
+scene.add(part('Turbine lid with air ports','#f2c200',lid));
 
-const gB=new T.Group();gB.position.copy(W(G2[0],G2[1],0));
-const spin3=new T.Group();const outg=gear(28,34,6,brass);outg.position.y=18;
-const crank=new T.Mesh(new T.CylinderGeometry(2.6,2.6,12,12),steel);crank.position.set(12,30,0);
-spin3.add(outg,crank,shaft(26,2.5));gB.add(spin3);
-
-/* scotch yoke + blade carrier + blade */
-const recip=new T.Group();
-const yoke=new T.Mesh(new T.BoxGeometry(5,8,34),steel);yoke.position.set(0,30,0);
-const carrier=new T.Mesh(new T.BoxGeometry(46,9,12),steel);carrier.position.set(25,30,0);
-const bs=new T.Shape();bs.moveTo(0,40);bs.lineTo(185,40);bs.lineTo(192,28);
-for(let x=188;x>0;x-=5){bs.lineTo(x,22);bs.lineTo(x-2.5,25.5)}bs.lineTo(0,22);bs.closePath();
-const bladeG=new T.ExtrudeGeometry(bs,{depth:1.4,bevelEnabled:false});
-const blade=new T.Mesh(bladeG,new T.MeshStandardMaterial({color:0xd7dde2,metalness:.85,roughness:.25}));blade.position.set(40,0,-.7);blade.castShadow=true;
-const bladeEdge=new T.Mesh(new T.BoxGeometry(150,4,1.6),new T.MeshStandardMaterial({color:0xd4572a,metalness:.3,roughness:.5}));bladeEdge.position.set(150,37,0);
-recip.add(yoke,carrier,blade,bladeEdge);gB.add(recip);
-scene.add(part('Crank and blade','#d7dde2',gB));
+/* crank gear, connecting rod and blade (slider-crank) */
+const drive=new T.Group();
+const g4=new T.Group();g4.position.copy(W(...P4,0));const s4=new T.Group();g4.add(s4);
+const g4a=gear(11,14,6);g4a.position.y=13;const crankPin=new T.Mesh(new T.CylinderGeometry(2.4,2.4,8,12),blueMat);crankPin.position.set(8,23,0);
+s4.add(g4a,shaft(3,20),crankPin);drive.add(g4);
+const ROD=40,CR=8,SZ=55-82;
+const rod=new T.Mesh(new T.BoxGeometry(ROD,3,6),gearMat);rod.castShadow=true;drive.add(withEdges(rod));
+const slider=new T.Group();
+const carrier=withEdges(new T.Mesh(new T.BoxGeometry(30,10,10),gearMat));carrier.position.set(15,25,0);
+const bs=new T.Shape();bs.moveTo(0,34);bs.lineTo(170,34);bs.lineTo(178,24);
+for(let x=174;x>0;x-=4.5){bs.lineTo(x,18);bs.lineTo(x-2.2,21.5)}bs.lineTo(0,18);bs.closePath();
+const blade=new T.Mesh(new T.ExtrudeGeometry(bs,{depth:1.4,bevelEnabled:false}),new T.MeshStandardMaterial({color:0xd7dde2,metalness:.85,roughness:.25}));
+blade.position.set(26,0,-.7);blade.castShadow=true;slider.add(carrier,blade);slider.position.z=SZ;drive.add(slider);
+scene.add(part('Crank, rod and blade','#d7dde2',drive));
 
 /* trigger and air inlet */
 const trig=new T.Mesh(new T.CylinderGeometry(6,6,12,20),new T.MeshStandardMaterial({color:0xd4572a,roughness:.5}));
 trig.rotation.x=Math.PI/2;const trigG=new T.Group();trigG.add(trig);trigG.position.copy(W(100,58,29));scene.add(part('Trigger button','#d4572a',trigG));
 const inlet=new T.Group();
 const fit=new T.Mesh(new T.CylinderGeometry(6,6,26,20),steel);fit.rotation.z=Math.PI/2;inlet.add(fit);
-const hex=new T.Mesh(new T.CylinderGeometry(9,9,8,6),brass);hex.rotation.z=Math.PI/2;hex.position.x=6;inlet.add(hex);
+const hex=new T.Mesh(new T.CylinderGeometry(9,9,8,6),steel);hex.rotation.z=Math.PI/2;hex.position.x=6;inlet.add(hex);
 const hose=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([new T.Vector3(-12,0,0),new T.Vector3(-60,-4,0),new T.Vector3(-110,-20,20),new T.Vector3(-150,-27,70)]),30,6,10),new T.MeshStandardMaterial({color:0x2a2c30,roughness:.8}));
 inlet.add(hose);inlet.position.copy(W(-6,86,29));scene.add(part('Air inlet and hose','#2a2c30',inlet));
 
 /* air particles: inlet -> turbine */
-const path=new T.CatmullRomCurve3([W(-20,86,29),W(60,86,29),W(130,86,29),W(158,86,29)]);
+const path=new T.CatmullRomCurve3([W(-20,86,33),W(60,86,33),W(110,88,33),W(130,96,33)]);
 const NP=40,pg=new T.BufferGeometry(),pp=new Float32Array(NP*3);pg.setAttribute('position',new T.BufferAttribute(pp,3));
 const air=new T.Points(pg,new T.PointsMaterial({color:0xbfe6ff,size:4,transparent:true,opacity:.85}));scene.add(air);
 
@@ -440,9 +492,7 @@ parts.forEach((p,i)=>{const b=document.createElement('button');b.setAttribute('a
   b.innerHTML=`<i style="background:${p.color}"></i>`;b.append(p.name);
   b.addEventListener('click',()=>{sel=sel===i?null:i;plist.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-pressed',String(j===sel)));highlight()});plist.append(b)});
 function highlight(){parts.forEach((p,i)=>p.obj.traverse(o=>{if(o.isMesh&&o.material.emissive){o.material.emissive.setHex(i===sel?0x7a2a0a:0)}}))}
-/* shared materials need per-part copies for highlight */
 parts.forEach(p=>p.obj.traverse(o=>{if(o.isMesh)o.material=o.material.clone()}));
-upper.userData.mat=null;
 
 /* controls */
 const st={explode:true,run:true,xray:false};let e=0;
@@ -450,19 +500,27 @@ function tog(id,k,fn){const b=document.getElementById(id);b.addEventListener('cl
 tog('b-explode','explode');tog('b-run','run');tog('b-xray','xray');tog('b-spin',null,v=>ctl.autoRotate=v);
 if(reduce){st.run=false;document.getElementById('b-run').setAttribute('aria-pressed','false');document.getElementById('b-spin').setAttribute('aria-pressed','false')}
 
-const base={upper:upper.position.y,turb:turb.position.clone(),gA:gA.position.clone(),gB:gB.position.clone(),trig:trigG.position.clone(),inlet:inlet.position.clone()};
+const base={upper:upper.position.y,trig:trigG.position.clone(),inlet:inlet.position.clone()};
+const c4=W(...P4,0);
 let ang=0,last=performance.now();
 const ro=new ResizeObserver(()=>{const w=viewer.clientWidth,h=viewer.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()});ro.observe(viewer);
 function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;
   e+=((st.explode?1:0)-e)*Math.min(1,dt*3.5);const s=e*e*(3-2*e);
-  upper.position.y=base.upper+95*s;upper.rotation.x=-.12*s;
-  turb.position.y=base.turb.y+42*s;gA.position.y=base.gA.y+22*s;gB.position.y=base.gB.y+62*s;
+  upper.position.y=base.upper+130*s;upper.rotation.x=-.1*s;
+  lid.position.y=100*s;housing.position.y=72*s;turb.position.y=86*s;
+  g3.position.y=12*s;drive.position.y=12*s;
   trigG.position.z=base.trig.z+30*s;inlet.position.x=base.inlet.x-40*s;
   const op=st.xray?.22:1;[lower,upper].forEach(g=>g.traverse(o=>{if(o.isMesh){o.material.opacity+=(op-o.material.opacity)*.15;o.material.depthWrite=o.material.opacity>.9}}));
-  if(st.run)ang+=dt*7;
-  spin1.rotation.y=ang*8;spin2.rotation.y=-ang*8*10/40;const a3=ang*8*10/40*12/34;spin3.rotation.y=a3;
-  recip.position.x=12*Math.cos(a3);
+  if(st.run)ang+=dt*5;
+  /* gear ratios follow the tooth counts: 16 -> 36, 16 -> 36, 36 -> 14 */
+  const w1=ang*6,w2=-w1*16/36,w3=-w2*16/36,w4=-w3*36/14;
+  s1.rotation.y=w1;sT.rotation.y=w1;s2.rotation.y=w2;s3.rotation.y=w3;s4.rotation.y=w4;
+  /* slider-crank: pin on the crank gear, rod to the blade carrier */
+  const px=c4.x+CR*Math.cos(w4),pz=c4.z-CR*Math.sin(w4);
+  const sx=px+Math.sqrt(ROD*ROD-(pz-SZ)**2);
+  slider.position.x=sx;
+  rod.position.set((px+sx)/2,23,(pz+SZ)/2);rod.rotation.y=-Math.atan2(SZ-pz,sx-px);
   air.visible=st.run;
   if(st.run){for(let i=0;i<NP;i++){const t=((i/NP)+now/900)%1;const p=path.getPointAt(t);pp[i*3]=p.x+(e*-40*(1-t));pp[i*3+1]=p.y+((i*37)%5-2);pp[i*3+2]=p.z+((i*53)%5-2)}pg.attributes.position.needsUpdate=true}
   if(viewer.offsetParent!==null){ctl.update();renderer.render(scene,cam)}
